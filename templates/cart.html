@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>My Shopping Cart</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Product Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.subtotal }}</td>
+            td>
+        <form action="{{ url_for('remove_from_cart', id=item.id) }}" method="POST">
+            <button type="submit">Remove</button>
+        </form>
+    </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Total: {{ total }}</h3>
+
+    <a href="/view">Continue Shopping</a>
+
+</body>
+</html>
